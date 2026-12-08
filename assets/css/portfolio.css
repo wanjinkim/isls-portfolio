@@ -652,3 +652,19 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
   src: url("../fonts/noto-sans-kr-6ecf7205a09a.woff2") format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* Bilingual Language Switcher & English Typography */
+html[lang="en"] body{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;word-break:normal}
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] h4{word-break:normal;overflow-wrap:break-word}
+html[lang="en"] .reference-headline{letter-spacing:-0.025em}
+html[lang="en"] .contact-row{grid-template-columns:88px minmax(0,1fr);gap:10px}
+html[lang="en"] .metric-row{grid-template-columns:56px minmax(0,1fr) 84px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.lang-switcher{display:inline-flex;align-items:center;background:#edf1f8;border:1px solid #cdd7e6;border-radius:999px;padding:2px;gap:2px}
+.lang-btn{border:0;background:transparent;color:#4f607a;font-size:12px;font-weight:650;padding:5px 11px;border-radius:999px;line-height:1.2;transition:background .18s ease,color .18s ease,box-shadow .18s ease;white-space:nowrap}
+.lang-btn:hover{color:#1c2940}
+.lang-btn[aria-pressed="true"]{background:#3f5ed6;color:#fff;box-shadow:0 1px 3px rgba(28,41,64,.18)}
+.project-dialog-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lang-switcher--compact .lang-btn{font-size:11px;padding:4px 9px}
+@media(max-width:650px){.header-actions{gap:6px}.lang-btn{font-size:11px;padding:4px 8px}}
+@media print{.lang-switcher,.header-actions{display:none!important}}
