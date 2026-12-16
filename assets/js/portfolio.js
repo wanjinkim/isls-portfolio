@@ -64,6 +64,7 @@
   caseHeading.textContent=shared?i18n.meta[currentLang].techCases:i18n.meta[currentLang].featuredCases;
   cover.replaceChildren();
   if(!shared){
+   document.getElementById('related-transfer').hidden=p.key==='php-migration';
    document.getElementById('related-transfer').href=p.key==='interm'?'#birdview-child-control':'#controller-file-transfer';
    cover.append(document.getElementById('cover-'+p.key).content.cloneNode(true));
    document.getElementById('modal-overview').textContent=p.overview;
@@ -79,6 +80,16 @@
    ?groups.filter(group=>group.dataset.project.startsWith('shared-'))
    :groups.filter(group=>group.dataset.project===p.key);
   content.append(...selectedGroups);
+  const directory = dialog.querySelector('.topic-contents');
+  directory.open = false;
+  directory.querySelector('ul').replaceChildren(...Array.from(content.querySelectorAll('article.case'), article => {
+   const li = document.createElement('li');
+   const link = document.createElement('a');
+   link.href = '#' + article.id;
+   link.textContent = article.querySelector('h3').textContent;
+   li.append(link);
+   return li;
+  }));
   dialog.classList.toggle('shows-all-topics',p.key==='shared');
   if(preserveSearch&&prevQuery){search.value=prevQuery;runSearch()}
  }
@@ -122,7 +133,8 @@
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProject()});
  search.addEventListener('input',runSearch);
  function followCaseHash(hash){
-  const id=decodeURIComponent(hash.replace(/^#/,''));
+  let id;
+  try {id=decodeURIComponent(hash.replace(/^#/,''));} catch {return false;}
   const projects=getProjects();
   const pidx=projects.findIndex(p=>'project-'+p.key===id);
   if(pidx>=0){openProject(pidx,null,false);return true}
@@ -133,12 +145,18 @@
   if(index<0)return false;
   if(!dialog.open||current!==index)openProject(index,null,false);
   resetSearch();
+  dialog.querySelector('.topic-contents').open=false;
   let ancestor=target.parentElement;while(ancestor&&ancestor!==dialog){if(ancestor.tagName==='DETAILS')ancestor.open=true;ancestor=ancestor.parentElement}
-  requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));return true;
+  requestAnimationFrame(()=>{
+   if (!dialog.open || !dialog.contains(target)) return;
+   article.tabIndex = -1;
+   article.focus({preventScroll:true,focusVisible:false});
+   target.scrollIntoView({behavior:'instant',block:'start'});
+  });return true;
  }
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const hash=a.getAttribute('href');if(followCaseHash(hash)){e.preventDefault();replaceHash(hash)}});
  window.addEventListener('hashchange',()=>followCaseHash(location.hash));
- if(location.hash)followCaseHash(location.hash);
+
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const item of entries){if(!item.isIntersecting)continue;if(!motion.matches)item.target.querySelectorAll('.metric-bar').forEach((bar,i)=>bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:1150,delay:i*130,easing:'cubic-bezier(0.16, 1, 0.3, 1)',fill:'backwards'}));observer.unobserve(item.target)}},{threshold:.2});document.querySelectorAll('.metric-chart').forEach(x=>observer.observe(x))}
  motion.addEventListener('change',e=>{if(e.matches)document.getAnimations().forEach(a=>a.cancel())});
@@ -170,4 +188,5 @@
   else if(saved==='en'||saved==='ko')initLang=saved;
  }catch{}
  applyLanguage(initLang,false);
+ if(location.hash)followCaseHash(location.hash);
 })();
