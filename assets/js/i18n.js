@@ -1960,7 +1960,17 @@ window.portfolioI18n = {
     "5.6.33 → 8.5 전환": "5.6.33 → 8.5 Upgrade",
     "보안 지원이 종료된 PHP 5.6.33은 인터엠향과 한화향 ISLS 제품 모두에 공통으로 적용된 실행 환경이었습니다. 두 제품이 공유하는 웹 관리 화면, 공용 API, DB 접근 모듈을 한 번에 안전하게 PHP 8.5로 올릴 수 있는 체계적인 전환 방식이 필요했습니다.": "End-of-life PHP 5.6.33 powered both Inter-M and Hanwha ISLS editions. A structured approach was required to upgrade shared admin UIs, common APIs, and DB modules to PHP 8.5 safely in one effort.",
     "이 주제의 사례 목차": "Cases in this topic",
-    "음수는 32768, 비음수는 32767로 나누고 출력 위치를 입력 시작점만큼 보정했습니다. 별도로 계산한 Float32 기대값과 출력 전체를 비교했습니다.": "I divided negative samples by 32768 and nonnegative ones by 32767, offset the output position by the input start and checked every value against an independent Float32 reference."
+    "음수는 32768, 비음수는 32767로 나누고 출력 위치를 입력 시작점만큼 보정했습니다. 별도로 계산한 Float32 기대값과 출력 전체를 비교했습니다.": "I divided negative samples by 32768 and nonnegative ones by 32767, offset the output position by the input start and checked every value against an independent Float32 reference.",
+    "㈜인터엠 SW2팀(연구소) · 연구원": "Inter-M · SW2 Team (R&D) · Research Engineer",
+    "2023.11 ~ 현재": "2023.11 – Present",
+    "프로젝트": "Projects",
+    "인터엠 경력과 프로젝트": "Inter-M career and projects",
+    "ISLS 공통 모듈": "Shared ISLS modules",
+    "조감도와 방송 목록 조회 개선, 오디오 입력과 송출 설정의 참조 관계 설계": "Improved floor-plan and broadcast-list queries and designed the relationship between audio inputs and output settings.",
+    "한화향 ISLS (한화비전 납품용)": "ISLS for Hanwha Vision",
+    "장치 정보 갱신 API 개선, 오디오 입력 등록과 구형 관리 화면 호환성 검증": "Improved the device update API and verified audio input registration and compatibility with older admin screens.",
+    "인터엠향 ISLS (자사 제품용)": "ISLS for Inter-M products",
+    "방송 설정 저장과 동시성 제어, 장치별 음원 전송과 방송 예약 조회": "Worked on broadcast settings and concurrent saves, device-specific audio transfers and schedule queries."
   },
   "projectsEn": [
     {
